@@ -18,6 +18,26 @@ RSS_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
 """
 
 
+ATOM_SAMPLE = """<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom">
+  <title>Sample Atom</title>
+  <entry>
+    <title>Coding agents on SWE-bench</title>
+    <link rel="alternate" type="text/html" href="https://example.com/papers/agents?utm_source=feed"/>
+    <link rel="related" type="application/pdf" href="https://example.com/papers/agents.pdf"/>
+    <summary>A coding-agent benchmark.</summary>
+    <published>2026-12-07T00:00:00Z</published>
+  </entry>
+  <entry>
+    <title>v1.2.3</title>
+    <link rel="alternate" type="text/html" href="https://example.com/releases/v1.2.3"/>
+    <content type="html">&lt;p&gt;Agent harness release.&lt;/p&gt;</content>
+    <updated>2026-12-08T00:00:00Z</updated>
+  </entry>
+</feed>
+"""
+
+
 class FeedParserTestCase(unittest.TestCase):
     def test_parse_rss_document(self) -> None:
         source = SourceDefinition(
@@ -37,6 +57,30 @@ class FeedParserTestCase(unittest.TestCase):
         self.assertEqual(article.title, "OpenAI launches a new reasoning model")
         self.assertEqual(article.summary, "Detailed summary.")
         self.assertEqual(article.canonical_url, "https://example.com/news/openai")
+
+    def test_parse_atom_paper_and_release_entries(self) -> None:
+        source = SourceDefinition(
+            id="sample-atom",
+            name="Sample Atom",
+            url="https://example.com/feed.atom",
+            region="international",
+            language="en",
+            country="US",
+            topic="paper",
+            kind="atom",
+        )
+
+        articles = parse_feed_document(ATOM_SAMPLE, source)
+
+        self.assertEqual(len(articles), 2)
+        paper, release = articles
+        self.assertEqual(paper.title, "Coding agents on SWE-bench")
+        self.assertEqual(paper.url, "https://example.com/papers/agents?utm_source=feed")
+        self.assertEqual(paper.canonical_url, "https://example.com/papers/agents")
+        self.assertEqual(paper.summary, "A coding-agent benchmark.")
+        self.assertEqual(release.title, "v1.2.3")
+        self.assertEqual(release.url, "https://example.com/releases/v1.2.3")
+        self.assertEqual(release.summary, "Agent harness release.")
 
     def test_replace_article_url_preserves_original_link_metadata(self) -> None:
         source = SourceDefinition(

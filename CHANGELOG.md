@@ -2,6 +2,23 @@
 
 All notable changes to this project should be recorded in this file.
 
+## [Unreleased]
+
+### Added
+
+- Expanded the default RSS/Atom registry so ingest covers LLM agents, coding agents, and agent/coding benchmarks from papers, lab blogs, and GitHub releases.
+- Added arXiv API queries for LLM agents, coding agents, and agent or coding benchmarks.
+- Added lab and research feeds for Anthropic (Google News `site:anthropic.com`), Mistral, Qwen, Microsoft Research, Google Research, Allen Institute for AI, Berkeley BAIR, Stanford CRFM, CMU ML, and MIT News AI.
+- Added capped GitHub Releases feeds for coding agents, agent frameworks, and benchmarks, including Claude Code, Codex, OpenHands, Gemini CLI, Qwen Code, Kimi Code, DeepSeek Harness, LangGraph, SWE-bench, OSWorld, and Harbor.
+- Added English and Chinese Google News queries for coding agents, LLM agents, and agent benchmarks.
+- Broadened keyword filters on the existing general news sources so agent, coding-assistant, tool-use, and SWE-bench items are kept.
+
+### Notes
+
+- Native blog feeds for Anthropic, Meta AI, xAI, DeepSeek, Moonshot, and Stanford HAI were not added because no usable current RSS/Atom URL could be verified. Anthropic is covered by the Google News site query. DeepSeek, Moonshot, and Qwen coding agents are covered by GitHub releases.
+- GitHub organization timeline atoms were empty. arXiv category dumps and stale oldest-first lab feeds (Microsoft Research's AI category feed, MIT CSAIL) were left out in favor of targeted or current feeds.
+- Gemini CLI and Qwen Code exclude `nightly` tags, Kimi Code excludes `canary`, and Pydantic AI excludes `bleeding`, and those streams use a higher `max_items` cap so a stable release can still be seen past the prerelease entries.
+
 ## [1.2.72] - 2026-08-20
 
 ### Added

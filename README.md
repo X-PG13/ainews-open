@@ -139,7 +139,7 @@ Read the [Architecture Overview](docs/architecture.md) for system boundaries, th
 
 The current version includes:
 
-- A domestic and international AI source registry with Chinese sites, global media, and official blogs
+- A domestic and international AI source registry with Chinese sites, global media, official blogs, research posts, arXiv queries, and GitHub release feeds
 - RSS/Atom ingestion, basic cleanup, deduplicated persistence
 - Cross-source duplicate clustering using canonical URLs, resolved targets, normalized titles, and content fingerprints
 - Article body extraction, source-specific cleanup, and local storage
@@ -160,6 +160,15 @@ The default sources were verified as reachable on `2026-04-07`, including:
 
 - Chinese: `36Kr`, `TMTPost`, `IT之家`, `Google News CN AI`
 - Global: `OpenAI News`, `Google AI Blog`, `Google DeepMind Blog`, `Hugging Face Blog`, `TechCrunch AI`, `The Verge AI`, `VentureBeat AI`, `Google News Global AI`
+
+Agent, coding-agent, and benchmark feeds were checked on `2026-12-08` and added on the same RSS/Atom path:
+
+- Papers: arXiv API queries for LLM agents, coding agents, and agent/coding benchmarks
+- Labs and research: `Anthropic News` (Google News `site:anthropic.com`, because Anthropic does not publish a native feed), `Mistral News`, `Qwen Blog`, `Microsoft Research Blog`, `Google Research Blog`, `Allen Institute for AI Blog`, `BAIR Blog`, `Stanford CRFM`, `CMU ML Blog`, and `MIT News AI`
+- Open source: GitHub Releases for coding agents, agent frameworks, and benchmarks, including Claude Code, Codex, Aider, OpenHands, Gemini CLI, Qwen Code, Kimi Code, DeepSeek Harness, LangGraph, SWE-bench, OSWorld, and Harbor
+- News: English and Chinese Google News queries for coding agents, LLM agents, and agent benchmarks
+
+General news keywords now also keep `agents`, `agentic`, `编程助手`, `工具调用`, and `SWE-bench`. Noisy GitHub streams exclude `nightly`, `canary`, or `bleeding` and keep a short per-source cap. Native feeds for Meta AI, xAI, DeepSeek, Moonshot, and Stanford HAI could not be verified; DeepSeek, Moonshot, and Qwen are covered through GitHub releases instead. The full gap list is in [CHANGELOG.md](CHANGELOG.md).
 
 ## Why It Is Designed This Way
 
