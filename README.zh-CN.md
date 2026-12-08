@@ -140,7 +140,7 @@ make check
 
 当前版本提供：
 
-- 国内/国际 AI 新闻源 registry，默认混合中文站点、国际媒体和官方博客
+- 国内/国际 AI 新闻源 registry，默认混合中文站点、国际媒体、官方博客、研究文章、arXiv 查询和 GitHub release
 - RSS/Atom 采集、基础清洗、去重入库
 - 基于 `canonical_url`、`resolved_target`、标准化标题和内容指纹的跨源重复簇归并
 - 文章正文抓取、source-specific 清洗与本地持久化
@@ -161,6 +161,15 @@ make check
 
 - 中文：`36Kr`、`TMTPost`、`IT之家`、`Google News CN AI`
 - 国际：`OpenAI News`、`Google AI Blog`、`Google DeepMind Blog`、`Hugging Face Blog`、`TechCrunch AI`、`The Verge AI`、`VentureBeat AI`、`Google News Global AI`
+
+智能体、编程智能体和相关基准的默认源在 `2026-12-08` 复核后加入，仍然走 RSS/Atom：
+
+- 论文：面向 LLM 智能体、编程智能体、智能体/编程基准的 arXiv API 查询
+- 实验室与研究：`Anthropic News`（Anthropic 没有可用的原生 feed，改用 Google News `site:anthropic.com`）、`Mistral News`、`Qwen Blog`、`Microsoft Research Blog`、`Google Research Blog`、`Allen Institute for AI Blog`、`BAIR Blog`、`Stanford CRFM`、`CMU ML Blog`、`MIT News AI`
+- 开源：编程智能体、智能体框架和基准的 GitHub Releases，包括 Claude Code、Codex、Aider、OpenHands、Gemini CLI、Qwen Code、Kimi Code、DeepSeek Harness、LangGraph、SWE-bench、OSWorld 和 Harbor
+- 新闻：中英文 Google News 查询，覆盖编程智能体、LLM 智能体和智能体基准
+
+原有综合新闻源的关键词也放宽到 `agents`、`agentic`、`编程助手`、`工具调用` 和 `SWE-bench`。更新很密的 GitHub 源会排除 `nightly`、`canary` 或 `bleeding`，并限制每源条数。Meta AI、xAI、DeepSeek、Moonshot 和 Stanford HAI 没有核实到可用的原生 feed；DeepSeek、Moonshot 和 Qwen 的编程智能体改由 GitHub release 覆盖。未收录清单见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 设计原则
 

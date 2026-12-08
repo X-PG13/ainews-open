@@ -49,7 +49,7 @@ The same service layer drives all three so behavior stays consistent across entr
 
 ## Extension Points
 
-- Add or disable feeds in `src/ainews/sources.default.json`.
+- Add or disable feeds in `src/ainews/sources.default.json`. Paper queries, research blogs, and GitHub release feeds use the same RSS/Atom parser as news sources.
 - Improve extraction behavior in `src/ainews/content_extractor.py` with fixture-backed tests.
 - Add publish targets in `src/ainews/publisher.py`, then wire CLI, API, and docs in the same change.
 - Extend operator views through `src/ainews/api.py` and `src/ainews/web/` without introducing a frontend build step unless there is a strong reason.
